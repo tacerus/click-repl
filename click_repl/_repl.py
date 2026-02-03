@@ -146,13 +146,12 @@ def repl(
                 break
 
             try:
-                # The group command will dispatch based on args.
-                old_protected_args = group_ctx.protected_args
+                old_args = group_ctx.args
                 try:
-                    group_ctx.protected_args = args
+                    group_ctx.args = args
                     group.invoke(group_ctx)
                 finally:
-                    group_ctx.protected_args = old_protected_args
+                    group_ctx.args = old_args
             except click.ClickException as e:
                 e.show()
             except (ClickExit, SystemExit):
